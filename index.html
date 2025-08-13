@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Cronômetro</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #f4f4f4;
+    margin-top: 100px;
+  }
+  h1 {
+    font-size: 3em;
+    color: #333;
+  }
+</style>
+</head>
+<body>
+
+<h1 id="timer">00:00:00</h1>
+
+<script>
+  // === CONFIGURAÇÃO DA HORA FINAL ===
+  // Formato: (ANO, MES-1, DIA, HORA, MINUTO, SEGUNDO)
+  // Lembre-se: Janeiro = 0, Agosto = 7
+  const horaFinal = new Date(2025, 7, 13, 18, 0, 0).getTime();
+
+  const timerEl = document.getElementById('timer');
+
+  function atualizarCronometro() {
+    const agora = new Date().getTime();
+    const distancia = horaFinal - agora;
+
+    if (distancia <= 0) {
+      timerEl.textContent = "00:00:00";
+      clearInterval(intervalo);
+      alert("Tempo esgotado!");
+      return;
+    }
+
+    const horas = Math.floor((distancia / (1000 * 60 * 60)) % 24);
+    const minutos = Math.floor((distancia / (1000 * 60)) % 60);
+    const segundos = Math.floor((distancia / 1000) % 60);
+
+    timerEl.textContent =
+      `${String(horas).padStart(2, '0')}:${String(minutos).padStart(2, '0')}:${String(segundos).padStart(2, '0')}`;
+  }
+
+  atualizarCronometro();
+  const intervalo = setInterval(atualizarCronometro, 1000);
+</script>
+
+</body>
+</html>
